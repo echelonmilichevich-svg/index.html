@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Секретне послання 🐸</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@900&family=Montserrat:wght@700&display=swap');
+
+        body {
+            margin: 0;
+            background: #b7e4c7; /* Світло-зелений жаб'ячий фон */
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            border: 8px solid #2d6a4f;
+            border-radius: 40px;
+            padding: 30px;
+            width: 85%;
+            max-width: 400px;
+            box-shadow: 0 15px 0px #1b4332;
+            position: relative;
+        }
+
+        .step { display: none; }
+        .step.active { display: block; animation: fadeIn 0.5s ease-out; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { color: #1b4332; font-family: 'Unbounded', sans-serif; font-size: 22px; }
+        .emoji { font-size: 60px; margin: 15px 0; display: block; }
+
+        button {
+            background: #52b788;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 10px;
+            transition: 0.2s;
+            box-shadow: 0 5px 0 #2d6a4f;
+        }
+
+        button:active { transform: translateY(3px); box-shadow: 0 2px 0 #2d6a4f; }
+
+        #no-btn { position: relative; background: #ff4d6d; box-shadow: 0 5px 0 #a4133c; }
+
+        .final-txt { font-size: 40px; color: #d90429; font-family: 'Unbounded', sans-serif; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="step active" id="step1">
+            <span class="emoji">🐸</span>
+            <h1>Привіт, Андрюша!</h1>
+            <p>У мене є для тебе важлива інформація...</p>
+            <button onclick="nextStep(2)">Шо там? 🤔</button>
+        </div>
+
+        <div class="step" id="step2">
+            <span class="emoji">🤨</span>
+            <h1>Давай чесно...</h1>
+            <p>Ти вважаєш себе хорошим хлопчиком?</p>
+            <button onclick="nextStep(3)">Ну допустим ✅</button>
+            <button onclick="alert('Не бреши! Тисни ліву кнопку!')">Ні ❌</button>
+        </div>
+
+        <div class="step" id="step3">
+            <span class="emoji">🐸🎀</span>
+            <h1>Останнє питання:</h1>
+            <p>Ти кохаєш свою малу?</p>
+            <button onclick="nextStep(4)">ТАК! ❤️</button>
+            <button id="no-btn" onmouseover="moveButton()">Ні 🤮</button>
+        </div>
+
+        <div class="step" id="step4">
+            <span class="emoji">🤡</span>
+            <h1 class="final-txt">ТАК ОТ...</h1>
+            <p style="font-size: 24px; font-weight: bold;">ТИ ЖОПА! 🍑</p>
+            <p>(але моя найулюбленіша)</p>
+            <span class="emoji">🐸💞🤡</span>
+            <button onclick="location.reload()">Почати допит знову</button>
+        </div>
+    </div>
+
+    <script>
+        function nextStep(stepNumber) {
+            // Ховаємо всі слайди
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active');
+            });
+            // Показуємо потрібний
+            document.getElementById('step' + stepNumber).classList.add('active');
+        }
+
+        // Функція для кнопки "Ні", яка втікає
+        function moveButton() {
+            const btn = document.getElementById('no-btn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth) - (window.innerWidth/2 - 100);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight) - (window.innerHeight/2 - 100);
+            
+            btn.style.position = 'absolute';
+            btn.style.left = Math.random() * 80 + '%';
+            btn.style.top = Math.random() * 80 + '%';
+        }
+    </script>
+</body>
+</html>
